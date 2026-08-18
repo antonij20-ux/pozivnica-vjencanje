@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antonio & Antonela - Vjenčanje</title>
+    <style>
+        /* Loading ONE single elegant font */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600;1,700&display=swap');
+
+        :root {
+            --powder-pink: #f8e5e5; /* Realistic powder pink */
+            --baby-blue: #bfe3f4;
+            --baby-pink: #f7cac9;
+        }
+
+        /* Enforce ONE font, Italics, and Golden foil text everywhere */
+        * {
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', serif !important;
+            font-style: italic !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* REALISTIC GOLD FOIL EFFECT */
+        .gold-text, h1, h2, h3, p, span, div.timeline-time {
+            background: linear-gradient(to right, #b8860b, #ffd700, #daa520, #b8860b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-shadow: 0px 1px 2px rgba(255, 255, 255, 0.3), 0px -1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* REALISTIC POWDER PINK PAPER FORMAT */
+        .card-container {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh; 
+            background-color: var(--powder-pink);
+            /* Realistic paper texture overlay */
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            overflow-x: hidden;
+            overflow-y: auto;
+            border-left: 1px solid rgba(255,255,255,0.4);
+            border-right: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* REALISTIC WATERCOLOR FLOWERS (BABY PINK & BLUE) - RIGHT SIDE ONLY */
+        .floral-decor {
+            position: absolute;
+            right: -20px;
+            top: 0;
+            width: 180px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            /* Using a high-quality watercolor graphic, blended into the paper */
+            background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=800&auto=format&fit=crop');
+            background-size: cover;
+            background-position: right center;
+            mix-blend-mode: multiply; /* This makes it look painted onto the paper */
+            opacity: 0.45;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+        }
+
+        /* ENVELOPE SCREEN */
+        #envelope-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #2b2b2b; 
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 9999;
+            transition: opacity 1.5s ease;
+        }
+
+        .envelope-wrapper { position: relative; cursor: pointer; text-align: center; }
+        
+        .envelope {
+            position: relative; width: 340px; height: 230px;
+            background: #e6d3d3; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        .envelope::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            border-left: 170px solid transparent; border-right: 170px solid transparent;
+            border-top: 140px solid #ecdada; 
+            transform-origin: top; transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3;
+        }
+
+        .envelope::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            border-left: 170px solid #dfcbcb; border-right: 170px solid #dfcbcb;
+            border-bottom: 120px solid #d4c2c2; z-index: 2;
+        }
+
+        /* GOLD WAX SEAL */
+        .seal {
+            position: absolute; top: 110px; left: 50%; transform: translateX(-50%);
+            width: 70px; height: 70px; 
+            background: radial-gradient(circle, #ffd700, #b8860b); 
+            border-radius: 50%; z-index: 4; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.5);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2em; font-weight: 700;
+            border: 1px solid #ffd700;
+            transition: opacity 0.5s;
+        }
+
+        .seal span {
+            /* Force text color to dark gold/brown to look stamped in wax */
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: #5c4308;
+            color: #5c4308;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.4);
+        }
+
+        .envelope.open::before { transform: rotateX(180deg); z-index: 1; }
+        .envelope.open .seal { opacity: 0; }
+
+        .tap-text { margin-top: 50px; font-size: 1.8em; animation: pulse 2.5s infinite; font-weight: 600; letter-spacing: 2px;}
+
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* INVITATION CONTENT */
+        .content {
+            padding: 80px 30px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100%;
+        }
+
+        h1.names {
+            font-size: 4.8em;
+            line-height: 1.1;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        .invite-text { font-size: 2em; letter-spacing: 1px; font-weight: 600; }
+        .date { font-size: 2.8em; margin-bottom: 60px; font-weight: 600; letter-spacing: 3px; }
+
+        /* REALISTIC TIMELINE */
+        .timeline {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .event {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        /* SVG ICONS FOR EVENTS */
+        .event-icon {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(218, 165, 32, 0.6);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* SVG gradients for realistic gold icons */
+        .event-icon svg {
+            width: 35px;
+            height: 35px;
+            stroke: url(#gold-grad);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .event-details { display: flex; flex-direction: column; }
+        .timeline-time { font-size: 2em; font-weight: 700; }
+        .timeline-title { font-size: 2.5em; font-weight: 700; margin: 5px 0;}
+        .timeline-desc { font-size: 1.8em; font-weight: 600; }
+
+        /* RSVP SECTION */
+        .rsvp {
+            margin-top: 80px;
+            margin-bottom: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .rsvp h2 { font-size: 3.2em; margin-bottom: 15px; font-weight: 700; }
+        .rsvp p { font-size: 1.8em; line-height: 1.4; margin-bottom: 25px; font-weight: 600; }
+        .phone { font-size: 2.2em; display: block; margin: 10px 0; font-weight: 700; }
+
+        @media (max-width: 400px) {
+            h1.names { font-size: 4em; }
+            .event-icon { width: 50px; height: 50px; }
+            .timeline-title { font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG DEFS FOR GOLD GRADIENT ICONS -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#b8860b; stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffd700; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#daa520; stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="gold-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#b8860b; stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#ffd700; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#daa520; stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="card-container">
+        
+        <!-- BABY BLUE / BABY PINK FLORALS (RIGHT SIDE ONLY) -->
+        <div class="floral-decor"></div>
+
+        <!-- ENVELOPE -->
+        <div id="envelope-screen">
+            <div class="envelope-wrapper" id="envelope-body">
+                <div class="envelope">
+                    <div class="seal"><span>A&A</span></div>
+                </div>
+                <div class="tap-text">Otvorite pozivnicu</div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <p class="invite-text">Pozvani ste na vjenčanje</p>
+            <h1 class="names">Antonio<br>&<br>Antonela</h1>
+            <p class="date">09 . 10 . 2026</p>
+
+            <div class="timeline">
+                
+                <!-- DOMJENAK -->
+                <div class="event">
+                    <div class="event-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 10c0 3 2.5 5.5 5 5.5s5-2.5 5-5.5V4H7v6z"></path>
+                            <path d="M12 15.5v5"></path>
+                            <path d="M9 20.5h6"></path>
+                        </svg>
+                    </div>
+                    <div class="event-details">
+                        <span class="timeline-time">14:30</span>
+                        <span class="timeline-title">Domjenak</span>
+                        <span class="timeline-desc">Restoran Butler</span>
+                    </div>
+                </div>
+
+                <!-- CRKVA -->
+                <div class="event">
+                    <div class="event-icon">
+                        <svg viewBox="0 0 24 24">
+                            <!-- Cross -->
+                            <path d="M8 8h8M12 3v13"></path>
+                            <!-- Dove -->
+                            <path d="M17 12c-1-1-3 0-3 2c0 1 1 2 2 2c1 0 2-1 2-2c0-1-1-1-1-2z" fill="url(#gold-fill)" stroke="none"></path>
+                            <path d="M14 14c-2-1-3-2-2-4c1-1 2 0 2 1" fill="url(#gold-fill)" stroke="none"></path>
+                        </svg>
+                    </div>
+                    <div class="event-details">
+                        <span class="timeline-time">17:30</span>
+                        <span class="timeline-title">Vjenčanje</span>
+                        <span class="timeline-desc">Crkva Presvetog Srca Isusova</span>
+                    </div>
+                </div>
+
+                <!-- VEČERA -->
+                <div class="event">
+                    <div class="event-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 18h18M12 6a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z"></path>
+                            <path d="M12 3v3"></path>
+                        </svg>
+                    </div>
+                    <div class="event-details">
+                        <span class="timeline-time">20:00</span>
+                        <span class="timeline-title">Svečana večera</span>
+                        <span class="timeline-desc">Sala Mirabilis</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RSVP -->
+            <div class="rsvp">
+                <h2>Potvrda dolaska</h2>
+                <p>Molimo potvrdite dolazak do<br>15. rujna 2026.</p>
+                <span class="phone">Antonio: 099 286 6685</span>
+                <span class="phone">Antonela: 095 573 4409</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const envelopeBody = document.getElementById('envelope-body');
+
+        // Smooth envelope opening
+        envelopeBody.addEventListener('click', function() {
+            this.querySelector('.envelope').classList.add('open');
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                setTimeout(() => {
+                    envelopeScreen.style.display = 'none';
+                }, 1500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
